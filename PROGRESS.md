@@ -19,13 +19,16 @@ The spec for this playbook is the `groundwork` page in the AI Portfolio Projects
 
 ## Known issues
 
-- `README.md`, `playbook.md` and `worked-example.md` refer to `litmus` (readiness scanner) and `steward` (governance layer) as if they exist. Neither has a repository yet; both are "Not started" in Notion. The nearest working readiness tool is the `readiness` CLI in `enterprise-ai-architect-application`.
 - The original text uses American spelling and some em dashes. Text added since 2026-10-06 uses British spelling, so the two are mixed until a spelling pass is done.
 - The README has no status, known limits or links to this file and the changelog, and there is no dossier yet.
+
+## Fixed
+
+- 2026-12-10: `README.md`, `playbook.md` and `worked-example.md` referred to `litmus` (readiness scanner) and `steward` (governance layer) as if they existed. Neither has a repository; both are "Not started" in Notion. The readiness pass now points to the working `readiness` CLI in `enterprise-ai-architect-application`, the worked example no longer names either tool, and the README says which companion projects are built and which are only planned.
 
 ## Next
 
 1. A maturity model with levels per dimension (spec item 7).
 2. A sourced pilot-failure figure in Mistakes to avoid (spec item 8).
-3. README refresh, including an honest note on `litmus` and `steward`.
+3. README refresh: status, known limits, and links to this file and the changelog.
 4. Project dossier under `docs/dossier/`.
