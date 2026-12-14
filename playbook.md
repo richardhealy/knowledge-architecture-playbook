@@ -22,7 +22,7 @@ Audit what exists before recommending a system. Five inventories:
 2. **Data-source inventory.** Structured systems and, increasingly, machine and sensor data: schemas, refresh cadence, access path.
 3. **Process maps.** How work actually flows through each department, so retrieval can be organized around real processes rather than folder structures.
 4. **Use-case capture.** The questions people actually need answered, grouped by who asks and how often. This is what readiness gets measured against.
-5. **Readiness pass.** Run a goal-driven readiness scan (the `litmus` tool) per intended use case, producing a per-document and corpus-level verdict and a remediation backlog.
+5. **Readiness pass.** Run a goal-driven readiness scan per intended use case, producing a per-document and corpus-level verdict and a remediation backlog. The `readiness` CLI in the companion `enterprise-ai-architect-application` repository does this: `readiness scan <folder> --goal "<use case>"` scores each document from 0 to 100 against the goal and gives a corpus score, a coverage map, the top gaps and a prioritised remediation backlog. Run it once per use case. Without a tool, scoring a sample of documents by hand against the same goal still gives a usable answer.
 
 Output of Phase 0: a current-state map and a prioritized remediation list, not an architecture diagram. Resist the urge to design before this is done.
 

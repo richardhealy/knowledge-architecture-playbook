@@ -18,7 +18,7 @@ A condensed, end-to-end application of the playbook to a fictional client, to sh
 | Troubleshooting notes | scattered | email, notes, tribal | no | largely uncaptured |
 | Supplier correspondence | large | email + PDF | no | mixed sensitivity |
 
-**Readiness scan (via `litmus`), per intended use case.** The same corpus scored very differently by goal:
+**Readiness scan, per intended use case** (one goal-driven run per use case, as in Phase 0 of the playbook). The same corpus scored very differently by goal:
 
 - `troubleshooting-assistant`: **low readiness.** The knowledge that matters most (troubleshooting know-how) is the least captured; recency and equipment linkage are weak.
 - `engineering-spec-lookup`: **medium.** Drawings exist but are scanned images with no metadata; OCR and equipment tagging are the blockers.
@@ -50,7 +50,7 @@ The single most important finding: the highest-value use case (troubleshooting) 
 - *Private networking, not public endpoints:* their drawings are core IP; this is a hard requirement that shapes the whole design, and a self-hostable fallback (such as Onyx) is kept on the table if compliance later demands fully air-gapped.
 - *Hybrid retrieval, not pure vector:* spec codes and part numbers are exact-match tokens that embeddings blur.
 
-**Governance (the `steward` layer):** classification at ingest (drawings and supplier correspondence carry sensitivity), permission-aware retrieval so shop-floor and engineering see different scopes, provenance on every answer, and an audit log. This is called out as the highest-risk area to get wrong.
+**Governance (as in the playbook's Governance model section):** classification at ingest (drawings and supplier correspondence carry sensitivity), permission-aware retrieval so shop-floor and engineering see different scopes, provenance on every answer, and an audit log. This is called out as the highest-risk area to get wrong.
 
 ---
 

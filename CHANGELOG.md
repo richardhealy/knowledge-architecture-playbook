@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-10
+
+### Fixed
+
+- The playbook, worked example and README no longer present `litmus` and `steward` as existing tools. Neither has a repository. Step 5 of Phase 0 in `playbook.md` now names the working `readiness` CLI in `enterprise-ai-architect-application` (`readiness scan <folder> --goal "<use case>"`, one run per use case) and says the pass can be done by hand without it. `worked-example.md` describes its readiness scan as one goal-driven run per use case and points its governance paragraph at the Governance model section. The README lists `readiness` and `quarry` as the built companion projects and `litmus` and `steward` as planned, not started.
+
 ## 2026-11-10
 
 ### Added
