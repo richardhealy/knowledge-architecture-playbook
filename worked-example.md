@@ -1,4 +1,4 @@
-# Worked Example — Northwind Forge
+# Worked Example: Northwind Forge
 
 A condensed, end-to-end application of the playbook to a fictional client, to show the *output*, not just the method. Northwind Forge is invented; any resemblance to a real company is coincidental.
 
@@ -6,7 +6,7 @@ A condensed, end-to-end application of the playbook to a fictional client, to sh
 
 ---
 
-## Phase 0 — Assessment findings
+## Phase 0: Assessment findings
 
 **Knowledge-source inventory (summary).**
 
@@ -24,7 +24,7 @@ A condensed, end-to-end application of the playbook to a fictional client, to sh
 - `engineering-spec-lookup`: **medium.** Drawings exist but are scanned images with no metadata; OCR and equipment tagging are the blockers.
 - `qa-compliance-retrieval`: **medium-high.** Quality records are structured and authoritative; the gap is tagging and controlled-copy discipline.
 
-**Headline remediation backlog (prioritized):** OCR and tag the engineering drawings; capture troubleshooting knowledge through a structured intake; deduplicate process sheets and designate source-of-truth; backfill core metadata on quality records.
+**Headline remediation backlog (prioritised):** OCR and tag the engineering drawings; capture troubleshooting knowledge through a structured intake; deduplicate process sheets and designate source-of-truth; backfill core metadata on quality records.
 
 The single most important finding: the highest-value use case (troubleshooting) is the *least* ready, because that knowledge lives in people, not documents. That reframes the early roadmap from "index what we have" to "capture what we know."
 

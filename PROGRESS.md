@@ -19,11 +19,11 @@ The spec for this playbook is the `groundwork` page in the AI Portfolio Projects
 
 ## Known issues
 
-- The original text uses American spelling and some em dashes. Text added since 2026-10-06 uses British spelling, so the two are mixed until a spelling pass is done.
 - The README has no status, known limits or links to this file and the changelog, and there is no dossier yet.
 
 ## Fixed
 
+- 2026-12-15: the original text used American spelling (organization, prioritize, normalization and others, 11 words) and 5 em dashes, so it read differently from the text added since 2026-10-06. All of it is now British spelling with no em dashes, in the Mermaid labels too. `scripts/check_style.py` reports any em dash or listed American spelling in `README.md`, `playbook.md` and `worked-example.md`, and `tests/test_check_style.py` runs it against the three documents (its three document checks fail on the previous text).
 - 2026-12-10: `README.md`, `playbook.md` and `worked-example.md` referred to `litmus` (readiness scanner) and `steward` (governance layer) as if they existed. Neither has a repository; both are "Not started" in Notion. The readiness pass now points to the working `readiness` CLI in `enterprise-ai-architect-application`, the worked example no longer names either tool, and the README says which companion projects are built and which are only planned.
 
 ## Next
