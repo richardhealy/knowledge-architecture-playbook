@@ -1,12 +1,12 @@
 # Enterprise Knowledge Architecture Playbook
 
-A repeatable method for turning decades of unstructured organizational knowledge into an AI-ready knowledge base, and for designing the system that serves it. Written for the work that should happen *before* a line of pipeline is built: assessment, information architecture, governance, platform choice, and roadmap.
+A repeatable method for turning decades of unstructured organisational knowledge into an AI-ready knowledge base, and for designing the system that serves it. Written for the work that should happen *before* a line of pipeline is built: assessment, information architecture, governance, platform choice, and roadmap.
 
-This is the realized form of the `groundwork` spec. The companion `worked-example.md` applies the whole method to a fictional manufacturer.
+This is the realised form of the `groundwork` spec. The companion `worked-example.md` applies the whole method to a fictional manufacturer.
 
 ---
 
-## The one thing to internalize first
+## The one thing to internalise first
 
 Enterprise RAG projects rarely fail on the model. They fail on information architecture and governance: documents are stale or duplicated, access control never reaches the retrieval layer, chunks lose their table and section context, metadata is missing or inconsistent, and evaluation only ever tests the questions that were always going to work. The managed platforms (Bedrock Knowledge Bases, Azure AI Search, Vertex) all retrieve whatever they are handed. None of them decide what is authoritative, who may see it, or whether it is still true.
 
@@ -14,17 +14,17 @@ So the work that moves the needle is upstream of retrieval. This playbook spends
 
 ---
 
-## Phase 0 — Assessment (before designing anything)
+## Phase 0: Assessment (before designing anything)
 
 Audit what exists before recommending a system. Five inventories:
 
 1. **Knowledge-source inventory.** Every place knowledge lives: file shares, SharePoint, ERP/MES, email, drawings, tribal knowledge in people's heads. For each: owner, format, volume, sensitivity, update frequency, and whether it is the source of truth.
 2. **Data-source inventory.** Structured systems and, increasingly, machine and sensor data: schemas, refresh cadence, access path.
-3. **Process maps.** How work actually flows through each department, so retrieval can be organized around real processes rather than folder structures.
+3. **Process maps.** How work actually flows through each department, so retrieval can be organised around real processes rather than folder structures.
 4. **Use-case capture.** The questions people actually need answered, grouped by who asks and how often. This is what readiness gets measured against.
 5. **Readiness pass.** Run a goal-driven readiness scan per intended use case, producing a per-document and corpus-level verdict and a remediation backlog. The `readiness` CLI in the companion `enterprise-ai-architect-application` repository does this: `readiness scan <folder> --goal "<use case>"` scores each document from 0 to 100 against the goal and gives a corpus score, a coverage map, the top gaps and a prioritised remediation backlog. Run it once per use case. Without a tool, scoring a sample of documents by hand against the same goal still gives a usable answer.
 
-Output of Phase 0: a current-state map and a prioritized remediation list, not an architecture diagram. Resist the urge to design before this is done.
+Output of Phase 0: a current-state map and a prioritised remediation list, not an architecture diagram. Resist the urge to design before this is done.
 
 ---
 
@@ -45,7 +45,7 @@ A technology-agnostic blueprint. Each stage is a place to make a deliberate deci
 
 ```mermaid
 flowchart TD
-  A[Sources: file shares, SharePoint, ERP/MES, drawings, sensor data] --> B[Ingestion + normalization]
+  A[Sources: file shares, SharePoint, ERP/MES, drawings, sensor data] --> B[Ingestion + normalisation]
   B --> C[Metadata enrichment + classification]
   C --> D[Document-type-aware chunking]
   D --> E[Index: hybrid dense + keyword]
@@ -126,9 +126,9 @@ Managed platforms differ in how much of this they handle. Most offer metadata fi
 
 A decision framework, not a single answer.
 
-- **Anchor on the cloud the organization already runs.** The authentication, networking, and compliance integration of staying on one cloud outweighs model or feature differences. AWS shop, lean Bedrock Knowledge Bases; Microsoft 365 and Azure shop, lean Azure AI Search plus Azure OpenAI.
+- **Anchor on the cloud the organisation already runs.** The authentication, networking, and compliance integration of staying on one cloud outweighs model or feature differences. AWS shop, lean Bedrock Knowledge Bases; Microsoft 365 and Azure shop, lean Azure AI Search plus Azure OpenAI.
 - **Managed vs assembled.** Managed RAG (Bedrock Knowledge Bases, Azure AI Search) removes most of the pipeline and the need to operate a vector store; the trade is flexibility and some lock-in. Assemble your own (a vector store such as Qdrant or Weaviate, an orchestration layer, a reranker, RAGAS) only when a real requirement demands the control. Most teams should start managed.
-- **IP-sensitive or air-gapped.** For an organization that will not let its proprietary knowledge leave its boundary, prefer private-network deployment, and keep a self-hostable option (such as Onyx) on the table. Make this an explicit requirement early, because it constrains everything downstream.
+- **IP-sensitive or air-gapped.** For an organisation that will not let its proprietary knowledge leave its boundary, prefer private-network deployment, and keep a self-hostable option (such as Onyx) on the table. Make this an explicit requirement early, because it constrains everything downstream.
 - **Cost realities.** Watch the standing costs (a managed vector store can carry a monthly baseline even at zero traffic; newer low-cost vector storage options change that math), the long-context billing cliff (retrieving too much context per query is the silent cost driver), and prompt/context caching, which materially cuts repeat-query cost.
 
 The output is a recommendation with reasons, plus the two or three alternatives and why they were not chosen. That reasoning is the deliverable, more than the pick itself.
@@ -243,7 +243,7 @@ What changes for retrieval:
 
 ## Historical and future (sensor) data
 
-- **Historical documents.** Triage by the readiness scan: OCR the scanned set, deduplicate, designate source-of-truth, backfill the minimum viable metadata. Do not try to perfect everything; prioritize by use-case value.
+- **Historical documents.** Triage by the readiness scan: OCR the scanned set, deduplicate, designate source-of-truth, backfill the minimum viable metadata. Do not try to perfect everything; prioritise by use-case value.
 - **Future machine and sensor data.** Plan for it as a first-class, separate modality: time-series and telemetry stored and queried differently from documents, joined at answer time (structured query for the number, retrieval for the narrative). Designing the metadata and entity model now so a machine reading links to the equipment it came from is what makes the future integration cheap rather than a re-platform.
 
 ---

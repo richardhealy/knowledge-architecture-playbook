@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-15
+
+### Fixed
+
+- The original playbook text used American spelling and a few em dashes while everything added since October uses British spelling. `README.md`, `playbook.md` and `worked-example.md` now use British spelling throughout (organisational, realised, internalise, organised, prioritised, normalisation in the reference architecture diagram, organisation, prioritise) and the five em dashes are gone: two README list items and three headings, which now use a colon (`Phase 0: Assessment`, `Worked Example: Northwind Forge`, `Phase 0: Assessment findings`).
+
+### Added
+
+- `scripts/check_style.py`: reports every em dash and every listed American spelling in the three documents, with the British form to use, and exits 1 if it finds any.
+- `tests/test_check_style.py`: unit tests for the checker and one check per document (`python3 -m unittest discover tests`).
+
 ## 2026-12-10
 
 ### Fixed
