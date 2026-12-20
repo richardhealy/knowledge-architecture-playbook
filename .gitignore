@@ -8,3 +8,7 @@ CLAUDE.md
 
 # Scratch output
 scratch/
+
+# Python caches
+__pycache__/
+.ruff_cache/
