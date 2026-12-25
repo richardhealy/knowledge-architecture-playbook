@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-25
+
+### Added
+
+- A Maturity model subsection under Roadmap and maturity model in `playbook.md` (spec item 7). It replaces the one sentence that named five dimensions with a table of those dimensions (sources mapped, metadata coverage, permission correctness, evaluation coverage, freshness) at four levels (ad hoc, defined, managed, measured), how to score them, the target levels for the crawl exit, the walk exit and the run phase, and the scorecard as the output. Step 1 of "How to use this playbook" now ends with a first scorecard.
+- A Maturity self-assessment section in `worked-example.md`: Northwind Forge scored for the `qa-compliance-retrieval` pilot, with evidence, crawl targets and an owner for each gap.
+- `tests/test_maturity_model.py`: checks that the model has four numbered levels and the five dimensions, that every cell has a real description, and that the worked example scores exactly those dimensions with levels from 1 to 4 and targets no lower than the current score.
+
+### Changed
+
+- `README.md` and `PROGRESS.md`: spec item 7 is done, so nine of the ten items are done and only the sourced pilot-failure figure (item 8) is partly done. File descriptions and word counts updated.
+
 ## 2026-12-22
 
 ### Changed
