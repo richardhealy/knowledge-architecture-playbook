@@ -19,10 +19,11 @@ The spec for this playbook is the `groundwork` page in the AI Portfolio Projects
 
 ## Known issues
 
-- The README has no status, known limits or links to this file and the changelog, and there is no dossier yet.
+- There is no project dossier yet.
 
 ## Fixed
 
+- 2026-12-22: the README had no status, known limits or links to this file and the changelog. It now says who the playbook is for and why it exists, lists every file with what it holds, gives a reading order, states the spec status (eight of ten items done, items 7 and 8 partly done) and the known limits, and links `playbook.md`, `worked-example.md`, this file and the changelog. `tests/test_readme_links.py` checks that every relative link in the README points to a file in the repository, that those four documents are linked, and that the Status and Known limits sections exist (its README checks fail on the previous README).
 - 2026-12-15: the original text used American spelling (organization, prioritize, normalization and others, 11 words) and 5 em dashes, so it read differently from the text added since 2026-10-06. All of it is now British spelling with no em dashes, in the Mermaid labels too. `scripts/check_style.py` reports any em dash or listed American spelling in `README.md`, `playbook.md` and `worked-example.md`, and `tests/test_check_style.py` runs it against the three documents (its three document checks fail on the previous text).
 - 2026-12-10: `README.md`, `playbook.md` and `worked-example.md` referred to `litmus` (readiness scanner) and `steward` (governance layer) as if they existed. Neither has a repository; both are "Not started" in Notion. The readiness pass now points to the working `readiness` CLI in `enterprise-ai-architect-application`, the worked example no longer names either tool, and the README says which companion projects are built and which are only planned.
 
@@ -30,5 +31,4 @@ The spec for this playbook is the `groundwork` page in the AI Portfolio Projects
 
 1. A maturity model with levels per dimension (spec item 7).
 2. A sourced pilot-failure figure in Mistakes to avoid (spec item 8).
-3. README refresh: status, known limits, and links to this file and the changelog.
-4. Project dossier under `docs/dossier/`.
+3. Project dossier under `docs/dossier/`.

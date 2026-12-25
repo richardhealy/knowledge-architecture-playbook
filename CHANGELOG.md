@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-22
+
+### Changed
+
+- `README.md` rewritten to match the repository as it is: who the playbook is for, why it exists, a table of every file and what it holds, a reading order, the companion projects, how to run the style check and tests (and that no CI runs them), the spec status (eight of ten items done; the maturity model and the sourced pilot-failure figure are partly done) and known limits (the invented worked example, the platform section dated June 2026, no dossier yet). It links `playbook.md`, `worked-example.md`, `PROGRESS.md` and this changelog.
+
+### Added
+
+- `tests/test_readme_links.py`: checks that every relative link in `README.md` resolves to a file in the repository, that the README links the playbook, the worked example, `PROGRESS.md` and the changelog, and that it has Status and Known limits sections.
+
 ## 2026-12-15
 
 ### Fixed
