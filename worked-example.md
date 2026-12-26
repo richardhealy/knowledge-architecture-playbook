@@ -54,6 +54,22 @@ The single most important finding: the highest-value use case (troubleshooting) 
 
 ---
 
+## Maturity self-assessment
+
+Scored from the Phase 0 findings above against the playbook's maturity model, for the sources the first use case (`qa-compliance-retrieval`) draws on. The crawl targets follow the playbook's crawl-exit rule: level 2 everywhere, and level 3 on permission correctness and evaluation coverage for the pilot.
+
+| Dimension | Now | Crawl target | Evidence now, and the gap | Owner of the gap |
+|---|---|---|---|---|
+| **Sources mapped** | 2 | 2 | The Phase 0 inventory above. Process sheets have no designated source of truth yet, which is level 3 work for the walk phase. | Knowledge-management lead |
+| **Metadata coverage** | 1 | 2 | Quality records are structured but carry no core metadata. Agree the schema and start the backfill on quality records. | Quality manager |
+| **Permission correctness** | 1 | 3 | Nothing is classified and the shop-floor and engineering scopes are not written down. Agree the access matrix, classify the quality records and pass the permission test set before the pilot opens. | IT security |
+| **Evaluation coverage** | 1 | 3 | No test set exists. Build one from the compliance questions in use-case capture and run it on every change to the pilot. | Platform team |
+| **Freshness** | 1 | 2 | No review dates are recorded anywhere. Set review intervals per document type and record `last_reviewed_date` on the quality records. | Knowledge-management lead |
+
+Overall: level 1, set by the four dimensions at 1. That is normal for an organisation that has only just been assessed. The five rows above are the crawl-phase backlog, and the same table is re-scored at the crawl exit gate.
+
+---
+
 ## Roadmap
 
 - **Crawl (0 to 3 months):** finish assessment, agree IA and standards, define governance, begin drawing OCR and troubleshooting capture, pilot the QA-compliance use case on Bedrock KB with evaluation in place (it is the readiest, so it ships value fastest and validates the architecture).

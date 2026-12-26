@@ -256,7 +256,34 @@ Crawl, walk, run. Each phase ships value and de-risks the next.
 - **Walk (expand).** Broaden sources, enforce permission-aware retrieval, add the relational (graph) and structured-data paths where use cases need them, stand up observability and a feedback loop.
 - **Run (operate).** Continuous ingestion and freshness, online evaluation and drift monitoring, cost governance, and a maintenance model the internal team owns.
 
-A maturity model the client can self-assess against (sources mapped, metadata coverage, permission correctness, evaluation coverage, freshness) makes the roadmap a conversation rather than a wall of tasks.
+### Maturity model
+
+The roadmap says what to do in each phase. The maturity model gives the client a way to say where they are and to check progress at each phase gate. It has five dimensions, each with four levels. Each level describes something a reviewer can check, such as an inventory, a coverage report or a test run, so a score can be checked by someone other than the person who gave it.
+
+| Dimension | 1 Ad hoc | 2 Defined | 3 Managed | 4 Measured |
+|---|---|---|---|---|
+| **Sources mapped** | Nobody holds a list of where knowledge lives. Each team knows its own shares and systems. | The Phase 0 knowledge-source inventory exists, with owner, format, volume and sensitivity for every source. | Every source a live use case draws on has a named owner, each topic has one designated source of truth, and derived or superseded copies are marked. | New sources reach the index only through an intake step (owner, classification, source-of-truth decision), and the inventory is reviewed on a set schedule. |
+| **Metadata coverage** | Documents carry only what the authoring tool added, such as file name and modified date. | The core schema and controlled vocabulary are agreed, and a backfill has started on the documents the first use case needs. | Every indexed document in a live use case has all required core fields, and a document missing one goes to a review queue instead of the index. | Core-field coverage is reported per source and per document type, and new documents get their fields at creation through the template. |
+| **Permission correctness** | Access is checked in the front end or not at all, so the knowledge base can return anything it has indexed. | The access matrix (roles by department by classification) is agreed, and every indexed document is classified, with unclassified documents treated as the highest level. | The permission filter runs inside the search, groups are resolved from the identity provider at query time, and the governance permission test set passes with no leaks. | The permission test set runs on every change to the index, the sync jobs or the access model, and the time for a revocation to take effect is measured against the agreed target. |
+| **Evaluation coverage** | Quality is judged by trying a few questions in a demo. | Each use case has a fixed test set drawn from use-case capture, including questions the system should decline, and retrieval is scored separately from answers. | The test set runs on every change to chunking, the index, retrieval settings or the model, measuring retrieval quality, faithfulness, permission correctness, latency and cost per query, and a regression blocks the release. | Sampled live traffic and user feedback are evaluated online, failing live questions are added to the test set, and drift is tracked over time. |
+| **Freshness** | The index was loaded once, and nobody knows how old its content is. | A review interval is set per document type, `last_reviewed_date` is recorded, and the share of overdue documents is known. | A scheduled sync applies supersession and deletion to the index on its next run, and overdue documents are flagged, ranked lower or excluded as the lifecycle policy says. | The time from a change at source to the same change in the index is measured against a target, and owners of overdue documents are notified automatically. |
+
+**How to score.**
+
+- A dimension sits at the highest level whose description is fully true, with every level below it also true. Partly true counts as the level below.
+- Score against the sources and documents the use case in question draws on. Scores differ by use case: metadata coverage can be at 3 for quality records and at 1 for scanned drawings in the same organisation.
+- Write down the evidence for each score (the inventory, the coverage report, the date of the last test run). With no evidence, record the level below.
+- The overall level is the lowest of the five dimension scores. An average would let good metadata coverage hide a permission leak, and one leak is enough to lose users' trust.
+
+**Targets per phase.**
+
+- **Crawl exit:** every dimension at level 2, and permission correctness and evaluation coverage at level 3 for the pilot use case, because the pilot puts real users in front of the system.
+- **Walk exit:** every dimension at level 3 for every live use case.
+- **Run:** level 4 on the dimensions the client chooses to invest in, starting with permission correctness and evaluation coverage.
+
+Re-score at every phase gate. The gaps between the current scores and the next phase's targets, each with an owner, become the backlog for that phase.
+
+**Output of this step:** a scorecard per use case (dimension, current level, evidence, target for the next phase, owner of the gap). `worked-example.md` shows one.
 
 ---
 
@@ -274,7 +301,7 @@ A maturity model the client can self-assess against (sources mapped, metadata co
 
 ## How to use this playbook
 
-1. Run Phase 0 and produce the current-state map and remediation backlog.
+1. Run Phase 0 and produce the current-state map, the remediation backlog and a first maturity scorecard.
 2. Agree the information architecture, metadata schema, and document standard.
 3. Define the governance model (classification, permissions, lifecycle, provenance, audit), following the Governance model section above.
 4. Select the platform with the decision framework and document the reasoning.
