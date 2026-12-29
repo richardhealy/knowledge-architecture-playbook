@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-27
+
+### Added
+
+- Sourced pilot-failure figures in the Big-bang rollout item of Mistakes to avoid in `playbook.md` (spec item 8): Gartner's July 2024 forecast that at least 30% of generative AI projects would be abandoned after proof of concept by the end of 2025, and S&P Global Market Intelligence's 2025 Voice of the Enterprise: AI & Machine Learning survey (42% of companies abandoned most AI initiatives before production, up from 17%; 46% of proofs of concept scrapped on average). Each figure links its source, and the item says both figures date.
+- `tests/test_mistakes_sources.py`: checks that the item states figures, links its sources over https, keeps a source link in every sentence that gives a percentage, and names a year.
+
+### Changed
+
+- `README.md` and `PROGRESS.md`: all ten spec items are done. The README's known limits now say the figures will date, and the next items are the dossier and a platform-section refresh.
+
 ## 2026-12-25
 
 ### Added
