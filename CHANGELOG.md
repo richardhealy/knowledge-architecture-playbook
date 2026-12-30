@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-30
+
+### Added
+
+- The project dossier: `docs/dossier/dossier.md` and `docs/dossier/knowledge-architecture-playbook-dossier.pdf` (A4, 11 pages), with `build.sh`, the shared dossier stylesheet and two Mermaid diagrams (the method as a flow, and the reference architecture from `playbook.md`).
+- `tests/test_dossier.py`: checks the dossier's nine numbered sections, that every image it uses exists, and that its reference architecture source matches the first Mermaid block in `playbook.md`.
+- `tests/test_readme_links.py`: a check that the README links the dossier PDF.
+- `scripts/check_style.py`: a fenced block straight after the line `<!-- check_style: skip-next-block -->` is skipped, so the dossier can quote the checker's output. Two tests in `tests/test_check_style.py` cover it.
+
+### Changed
+
+- `scripts/check_style.py` checks `docs/dossier/dossier.md` as well as the README, the playbook and the worked example.
+- `README.md` and `PROGRESS.md`: the dossier is listed and linked, the README says how to rebuild it, and the "no dossier yet" limit is replaced by a note that the PDF is rebuilt by hand.
+
 ## 2026-12-27
 
 ### Added

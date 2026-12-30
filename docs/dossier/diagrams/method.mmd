@@ -1,0 +1,10 @@
+flowchart TD
+  P0["Phase 0: assessment. Five inventories and a readiness pass per use case"] --> O0["Current-state map, remediation backlog, first maturity scorecard"]
+  O0 --> IA["Information architecture: ontology, metadata schema, document standard, source of truth"]
+  IA --> GV["Governance model: classification, permissions, lifecycle, provenance, audit"]
+  GV --> PL["Platform selection: a recommendation, the alternatives and why they lost"]
+  PL --> CR["Crawl: one high-value use case piloted with evaluation in place"]
+  CR --> GATE{"Phase gate: re-score the five dimensions"}
+  GATE -->|"gaps, each with an owner"| BL["Backlog for the phase"]
+  BL --> CR
+  GATE -->|"exit targets met"| WR["Walk, then run: more sources and use cases, graph and structured paths"]

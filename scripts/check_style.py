@@ -5,7 +5,8 @@ Run from the repository root:
 
     python3 scripts/check_style.py
 
-It reads README.md, playbook.md and worked-example.md and prints one line
+It reads README.md, playbook.md, worked-example.md and the project dossier
+(docs/dossier/dossier.md) and prints one line
 per problem (file, line, what was found, what to use instead). It exits 1
 if it finds anything, 0 if not. PROGRESS.md and CHANGELOG.md are left out
 because they quote old wording on purpose.
@@ -17,7 +18,7 @@ import re
 import sys
 from pathlib import Path
 
-DOCS = ("README.md", "playbook.md", "worked-example.md")
+DOCS = ("README.md", "playbook.md", "worked-example.md", "docs/dossier/dossier.md")
 
 # American -ize/-yze spellings and their British forms. Only stems that
 # appear, or are likely to appear, in this playbook. Each stem matches
@@ -70,6 +71,9 @@ STEM_RE = re.compile(
 )
 WORD_RE = re.compile(r"\b(" + "|".join(AMERICAN_WORDS) + r")\b", re.IGNORECASE)
 
+# An HTML comment (invisible once rendered) that exempts the next fenced block.
+SKIP_MARKER = "<!-- check_style: skip-next-block -->"
+
 
 def _match_case(original: str, replacement: str) -> str:
     return replacement.capitalize() if original[:1].isupper() else replacement
@@ -79,10 +83,25 @@ def check_text(text: str) -> list[tuple[int, str]]:
     """Return (line number, message) for every style problem in text.
 
     Fenced blocks are checked too: the Mermaid labels and the quoted
-    process sheet are read as prose.
+    process sheet are read as prose. The one exception is a fenced block
+    whose opening fence comes straight after a line holding SKIP_MARKER,
+    for quoting this checker's own output, which names the American
+    spellings it found.
     """
     problems: list[tuple[int, str]] = []
+    skipping = False
+    previous = ""
     for number, line in enumerate(text.splitlines(), start=1):
+        if skipping:
+            if line.startswith("```"):
+                skipping = False
+            previous = line
+            continue
+        if line.startswith("```") and SKIP_MARKER in previous:
+            skipping = True
+            previous = line
+            continue
+        previous = line
         for _ in re.finditer("\u2014", line):
             problems.append((number, "em dash: use a colon, comma or brackets"))
         for match in STEM_RE.finditer(line):

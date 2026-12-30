@@ -47,6 +47,12 @@ class ReadmeTests(unittest.TestCase):
             with self.subTest(doc=name):
                 self.assertIn(name, links)
 
+    def test_links_the_dossier(self):
+        self.assertIn(
+            "docs/dossier/knowledge-architecture-playbook-dossier.pdf",
+            set(relative_links(self.text)),
+        )
+
     def test_has_status_and_known_limits_sections(self):
         headings = re.findall(r"^## (.+)$", self.text, re.MULTILINE)
         self.assertIn("Status", headings)

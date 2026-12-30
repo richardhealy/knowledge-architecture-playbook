@@ -1,0 +1,17 @@
+flowchart TD
+  A[Sources: file shares, SharePoint, ERP/MES, drawings, sensor data] --> B[Ingestion + normalisation]
+  B --> C[Metadata enrichment + classification]
+  C --> D[Document-type-aware chunking]
+  D --> E[Index: hybrid dense + keyword]
+  E --> F[Retrieval: hybrid + rerank]
+  F --> G{Query type}
+  G -->|relational / multi-hop| H[Knowledge graph traversal]
+  G -->|structured + narrative| I[Structured query + retrieval]
+  G -->|simple lookup| J[Direct retrieval]
+  H --> K[Synthesis with citations]
+  I --> K
+  J --> K
+  K --> L[Guardrails + human-in-the-loop]
+  C -.governs.-> M[Governance: classification, permissions, lifecycle, provenance, audit]
+  M -.enforced at.-> F
+  F --> N[Evaluation + observability: retrieval quality, faithfulness, permission correctness, cost]

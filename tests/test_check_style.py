@@ -37,6 +37,23 @@ class CheckTextTests(unittest.TestCase):
         text = "```mermaid\nA[Ingestion + normalization]\n```\n"
         self.assertEqual(len(check_style.check_text(text)), 1)
 
+    def test_marked_block_is_skipped_and_checking_resumes_after_it(self):
+        text = (
+            "<!-- check_style: skip-next-block -->\n"
+            "```text\n"
+            "playbook.md:48: American spelling 'normalization': use 'normalisation'\n"
+            "```\n"
+            "The organization agreed.\n"
+        )
+        self.assertEqual(
+            check_style.check_text(text),
+            [(5, "American spelling 'organization': use 'organisation'")],
+        )
+
+    def test_marker_must_be_on_the_line_before_the_fence(self):
+        text = "<!-- check_style: skip-next-block -->\n\n```text\nnormalization\n```\n"
+        self.assertEqual(len(check_style.check_text(text)), 1)
+
     def test_british_text_and_lookalikes_pass(self):
         text = "The organisation prioritised a sized, standardised summary. En dash – and hyphen - are fine."
         self.assertEqual(check_style.check_text(text), [])
