@@ -46,9 +46,9 @@ The single most important finding: the highest-value use case (troubleshooting) 
 **Why, and the alternatives considered:**
 
 - *Managed (Bedrock KB) over assembled:* Northwind has no ML platform team; operating a vector store and pipeline is undifferentiated work for them. Managed removes it.
-- *AWS over Azure:* their existing cloud and identity already sit there; the integration advantage outweighs model differences. (If they were a Microsoft 365 shop, the recommendation flips to Azure AI Search plus Azure OpenAI.)
+- *AWS over Azure:* their existing cloud and identity already sit there; the integration advantage outweighs model differences. (If they were a Microsoft 365 shop, the recommendation flips to Foundry IQ (Azure AI Search) plus Azure OpenAI in Microsoft Foundry.)
 - *Private networking, not public endpoints:* their drawings are core IP; this is a hard requirement that shapes the whole design, and a self-hostable fallback (such as Onyx) is kept on the table if compliance later demands fully air-gapped.
-- *Hybrid retrieval, not pure vector:* spec codes and part numbers are exact-match tokens that embeddings blur.
+- *Hybrid retrieval, not pure vector:* spec codes and part numbers are exact-match tokens that embeddings blur. This also rules out the cheapest vector store on offer, S3 Vectors, which supports semantic search only; the knowledge base needs a store that does hybrid search, and the standing cost that comes with it is accepted for the pilot.
 
 **Governance (as in the playbook's Governance model section):** classification at ingest (drawings and supplier correspondence carry sensitivity), permission-aware retrieval so shop-floor and engineering see different scopes, provenance on every answer, and an audit log. This is called out as the highest-risk area to get wrong.
 
