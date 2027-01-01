@@ -1,5 +1,17 @@
 # Changelog
 
+## 2027-01-01
+
+### Added
+
+- `tests/test_platform_section.py`: checks that Platform and technology selection says when it was last checked, links the vendor pages it used over https, uses "Foundry IQ (Azure AI Search)" rather than the bare old name, and gives the hybrid-search limit of S3 Vectors, and that the worked example explains why hybrid retrieval rules that store out.
+
+### Changed
+
+- `playbook.md`, Platform and technology selection: products, limits and prices rechecked on 1 January 2027. Microsoft's search service is named as its documentation now names it, "Foundry IQ (Azure AI Search)", with Azure OpenAI in Microsoft Foundry. The cost point on low-cost vector storage now names Amazon S3 Vectors (generally available since 2 December 2025, selectable as a Bedrock knowledge base's vector store) and its limits: semantic search only, no hybrid search, 1 KB of custom metadata and 35 keys per vector. The section ends with the date it was checked and links to the three vendor pages used. The opening section uses the new Microsoft name too.
+- `worked-example.md`: the Azure alternative uses the new names, and the hybrid retrieval reason says it rules out S3 Vectors for the pilot.
+- `README.md`, `PROGRESS.md` and the dossier: the "June 2026, not revisited" limit is replaced by the check date, test counts go from 28 to 35, and the dossier PDF is rebuilt (its date, test table and the quoted checker output, whose third line number moved from 246 to 248).
+
 ## 2026-12-30
 
 ### Added

@@ -18,7 +18,7 @@ The premise: enterprise RAG fails on information architecture and governance, no
 | [`CHANGELOG.md`](CHANGELOG.md) | Dated record of what changed. |
 | [`docs/dossier/knowledge-architecture-playbook-dossier.pdf`](docs/dossier/knowledge-architecture-playbook-dossier.pdf) | The project dossier: what the playbook is for, the problem it addresses, the approach and the alternatives, diagrams of the method and the reference architecture, trade-offs, the worked example and the checks in use, quality, status and limits. Built from [`docs/dossier/dossier.md`](docs/dossier/dossier.md) by `docs/dossier/build.sh`. |
 | [`scripts/check_style.py`](scripts/check_style.py) | Style checker for the four reader-facing documents (this README, the playbook, the worked example and the dossier). |
-| [`tests/`](tests/) | Unit tests for the checker, for the links in this README, for the shape of the maturity model and the worked example's scorecard, for the sourced figures in Mistakes to avoid, and for the dossier's sections, images and diagram source. |
+| [`tests/`](tests/) | Unit tests for the checker, for the links in this README, for the shape of the maturity model and the worked example's scorecard, for the sourced figures in Mistakes to avoid, for the platform section's check date, vendor links and S3 Vectors limit, and for the dossier's sections, images and diagram source. |
 
 For a short account of the whole project, read the dossier. To read the method itself, start with "The one thing to internalise first" and Phase 0 in `playbook.md`, then read `worked-example.md` to see the outputs. The last section of the playbook, "How to use this playbook", is the short version of the whole method.
 
@@ -35,7 +35,7 @@ python3 scripts/check_style.py
 python3 -m unittest discover tests
 ```
 
-The first prints each problem with its file and line. The second also tests the checker itself, checks that every relative link in this README points to a file in the repository, checks that the maturity model describes every dimension at every level and that the worked example scores the same dimensions, and checks that every figure in the Big-bang rollout item of Mistakes to avoid has a source link beside it, and checks that the dossier has its nine sections, that its images exist and that its copy of the reference architecture diagram matches the playbook's. Nothing runs these automatically: there is no CI.
+The first prints each problem with its file and line. The second also tests the checker itself, checks that every relative link in this README points to a file in the repository, checks that the maturity model describes every dimension at every level and that the worked example scores the same dimensions, checks that every figure in the Big-bang rollout item of Mistakes to avoid has a source link beside it, checks that the platform section says when it was last checked and links the vendor pages it used, and checks that the dossier has its nine sections, that its images exist and that its copy of the reference architecture diagram matches the playbook's. Nothing runs these automatically: there is no CI.
 
 The dossier quotes the checker's output, which names American spellings. A fenced block that comes straight after the line `<!-- check_style: skip-next-block -->` is left out of the check for that reason; nothing else is skipped.
 
@@ -55,5 +55,5 @@ The project dossier exists as of 30 December 2026. The item-by-item table is in 
 
 - The pilot-failure figures in Mistakes to avoid are a 2024 forecast and a 2025 survey. They will date, and Gartner's is a forecast rather than a measured rate.
 - The worked example is invented and condensed. It shows the form and order of the deliverables, not findings from a real engagement.
-- The platform section names products (Bedrock Knowledge Bases, Azure AI Search, Qdrant, Weaviate, Onyx) and cost points as they stood when it was written in June 2026. Apart from a spelling pass, it has not been revisited since.
+- The platform section names products (Bedrock Knowledge Bases, Amazon S3 Vectors, Foundry IQ (Azure AI Search), Qdrant, Weaviate, Onyx), their limits and cost points as checked on 1 January 2027, with links to the vendor pages used. They will date.
 - The dossier is a PDF built from markdown and is not rebuilt automatically. After a change to the playbook or the worked example, its summaries and test counts need checking by hand.
